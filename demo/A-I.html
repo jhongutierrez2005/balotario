@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#eef1f6; --card:#ffffff; --ink:#111a2e; --ink2:#3d4760; --mut:#7a8399; --line:#e3e7ef;
-    --navy:#0f1d3d; --navy2:#1b2d5a; --acc:#f2b705; --acc2:#fff6d6;
+    --navy:#0f1d3d; --navy2:#1b2d5a; --on:#fff; --navyT:#0f1d3d; --acc:#f2b705; --acc2:#fff6d6;
     --ok:#15935a; --okbg:#e7f6ee; --bad:#d23f3f; --badbg:#fdeeee; --pend:#dde2ec;
     --r:16px; --sh:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
   }
@@ -17,16 +17,16 @@
   button{font:inherit;color:inherit}
 
   /* ---------- barra superior ---------- */
-  .nav{background:var(--navy);color:#fff}
+  .nav{background:var(--navy);color:var(--on)}
   .nav-in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
-  .logo{color:var(--navy);width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none;overflow:hidden}
+  .logo{color:var(--navyT);width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none;overflow:hidden}
   .logo img{width:100%;height:100%;object-fit:cover}
   .brand b{display:block;font-size:16px;letter-spacing:.01em}
-  .brand span{font-size:12.5px;color:#b8c2dc}
+  .brand span{font-size:12.5px;opacity:.75}
   .nav .sp{flex:1}
-  .back{font-size:13px;font-weight:600;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:8px;white-space:nowrap}
+  .back{font-size:13px;font-weight:600;color:inherit;opacity:.9;text-decoration:none;border:1px solid currentColor;padding:7px 12px;border-radius:8px;white-space:nowrap}
   @media (max-width:560px){.back span{display:none}}
-  .pill{font-size:12px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .pill{font-size:12px;font-weight:600;background:transparent;border:1px solid currentColor;opacity:.85;padding:6px 12px;border-radius:999px;white-space:nowrap}
 
   /* ---------- 3 columnas ---------- */
   .layout{max-width:1320px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:260px minmax(0,1fr) 260px;gap:28px;align-items:start}
@@ -64,7 +64,8 @@
   .acad-photo img{width:100%;height:100%;object-fit:cover}
   .acad-body{padding:18px 20px 20px}
   .acad-head{display:flex;gap:12px;align-items:center;margin:-46px 0 12px}
-  .acad-logo{width:64px;height:64px;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:var(--sh);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navy);overflow:hidden;flex:none}
+  .acad-head.flat{margin:0 0 12px}
+  .acad-logo{width:64px;height:64px;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:var(--sh);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navyT);overflow:hidden;flex:none}
   .acad-logo img{width:100%;height:100%;object-fit:contain}
   .acad-name{font-weight:700;font-size:16px;line-height:1.25;margin:0 0 4px}
   .acad-tag{font-size:13px;color:var(--mut);margin:0 0 14px}
@@ -73,10 +74,10 @@
   .btn-full{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:11px 14px;border-radius:11px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:0}
   .btn-wa{background:#1fae5b;color:#fff}
   .btn-map{background:#f1f3f7;color:var(--ink)}
-  .promo{background:var(--navy);color:#fff;border:0}
-  .promo .eyebrow{color:#fff;opacity:.78}
+  .promo{background:var(--navy);color:var(--on);border:0}
+  .promo .eyebrow{color:inherit;opacity:.8}
   .promo h3{margin:0 0 8px;font-size:19px;line-height:1.3}
-  .promo p{margin:0;color:#c3cce3;font-size:13.5px}
+  .promo p{margin:0;opacity:.85;font-size:13.5px}
 
   /* ---------- inicio ---------- */
   .hero{padding:30px 30px 26px}
@@ -88,7 +89,7 @@
   .mode{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 16px;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:6px}
   .mode:hover:not(:disabled){border-color:var(--navy2);transform:translateY(-2px);box-shadow:var(--sh)}
   .mode:disabled{opacity:.5;cursor:default}
-  .mode .ic{color:var(--navy);width:38px;height:38px;border-radius:10px;background:var(--acc2);display:grid;place-items:center;margin-bottom:6px}
+  .mode .ic{color:var(--navyT);width:38px;height:38px;border-radius:10px;background:var(--acc2);display:grid;place-items:center;margin-bottom:6px}
   .mode b{font-size:15.5px}
   .mode span{font-size:13px;color:var(--mut)}
 
@@ -125,7 +126,7 @@
   .fb p{margin:2px 0 0;font-size:14.5px;color:var(--ink)}
   .qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
   .hint{font-size:12.5px;color:var(--mut)}
-  .btn{background:var(--navy);color:#fff;border:0;border-radius:11px;padding:12px 22px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .btn{background:var(--navy);color:var(--on);border:0;border-radius:11px;padding:12px 22px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
   .btn:disabled{opacity:.35;cursor:default}
   .btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
   .link{background:none;border:0;padding:0;color:var(--mut);font-size:13px;cursor:pointer;text-decoration:underline}
@@ -164,7 +165,7 @@
     .pill{display:none}
   }
 </style>
-<style id="theme">:root{--navy:#1d4ed8;--navy2:#466edf;--acc:#99afed;--acc2:#dfe6fa}</style>
+<style id="theme">:root{--navy:#1d4ed8;--navy2:#466edf;--on:#ffffff;--navyT:#1d4ed8;--acc:#99afed;--acc2:#dfe6fa}</style>
 </head>
 <body>
 
@@ -265,7 +266,7 @@ const ACADEMIA = {
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const Q = DATA.q;
 const L = 'abcd';
-const KEY = 'balotario_A-I';
+const KEY = 'balotario_A-I' + (ACADEMIA && ACADEMIA.nombre ? '_' + ACADEMIA.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-') : '');
 const CAT_SHORT = 'A-I';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -317,8 +318,8 @@ function tipsCard() {
 function academyCard(a) {
   const initials = a.nombre.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   return '<div class="card">' +
-    '<div class="acad-photo">' + (a.foto ? '<img src="' + esc(a.foto) + '" alt="' + esc(a.nombre) + '">' : 'Foto de la academia') + '</div>' +
-    '<div class="acad-body"><div class="acad-head"><div class="acad-logo">' + (a.logo ? '<img src="' + esc(a.logo) + '" alt="Logo">' : initials) + '</div></div>' +
+    (a.foto ? '<div class="acad-photo"><img src="' + esc(a.foto) + '" alt="' + esc(a.nombre) + '"></div>' : '') +
+    '<div class="acad-body"><div class="acad-head' + (a.foto ? '' : ' flat') + '"><div class="acad-logo">' + (a.logo ? '<img src="' + esc(a.logo) + '" alt="Logo">' : initials) + '</div></div>' +
     '<p class="acad-name">' + esc(a.nombre) + '</p><p class="acad-tag">' + esc(a.lema || '') + '</p>' +
     (a.direccion ? '<div class="acad-row">' + ic.pin + '<span>' + esc(a.direccion) + '</span></div>' : '') +
     (a.horario ? '<div class="acad-row">' + ic.clock + '<span>' + esc(a.horario) + '</span></div>' : '') +

@@ -64,7 +64,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Balotario MTC</title>
 <style>
-  :root{--navy:#0f1d3d;--navy2:#1b2d5a;--acc:#f2b705;--acc2:#e8ecf5;--ink:#16191f;--ink2:#4a505c;--mut:#80868f;--line:#e4e6ea;--bg:#ffffff;--soft:#f5f6f8}
+  :root{--navy:#0f1d3d;--navy2:#1b2d5a;--on:#fff;--navyT:#0f1d3d;--acc:#f2b705;--acc2:#e8ecf5;--ink:#16191f;--ink2:#4a505c;--mut:#80868f;--line:#e4e6ea;--bg:#ffffff;--soft:#f5f6f8}
   *{box-sizing:border-box} html,body{margin:0}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
@@ -77,13 +77,14 @@
   header .wrap{display:flex;align-items:center;gap:14px;height:72px}
   .logo{width:48px;height:48px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:8px}
   .logo img{max-width:100%;max-height:100%;object-fit:contain}
+  .logo .ini{width:100%;height:100%;display:grid;place-items:center;background:var(--navy);color:var(--on);font-weight:700;font-size:17px;letter-spacing:.02em}
   .brand{min-width:0}
   .brand .n{font-weight:700;font-size:17px;line-height:1.2;display:block}
   .brand .l{font-size:13px;color:var(--mut);display:block}
   header .sp{flex:1}
   header .tel{font-size:14.5px;color:var(--ink2);white-space:nowrap}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;font-weight:600;font-size:15px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
-  .btn.pri{background:var(--navy);color:#fff}
+  .btn.pri{background:var(--navy);color:var(--on)}
   .btn.out{border-color:var(--line);color:var(--ink);background:#fff}
   .btn.wa{background:#1f9d55;color:#fff}
 
@@ -93,6 +94,7 @@
   .hero h1{font-size:42px;line-height:1.12;margin:0 0 16px;letter-spacing:-.015em}
   .hero p{font-size:18px;color:var(--ink2);margin:0 0 28px;max-width:30em}
   .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+  .hero.solo .wrap{grid-template-columns:1fr} .hero.solo h1{max-width:16em}
   .hero .ph{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft)}
   .hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -103,11 +105,11 @@
   /* categorías */
   .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
   .cat{border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .15s}
-  a.cat:hover{border-color:var(--navy)}
-  .cat .code{font-size:24px;font-weight:700;color:var(--navy);line-height:1.1}
+  a.cat:hover{border-color:var(--navyT)}
+  .cat .code{font-size:24px;font-weight:700;color:var(--navyT);line-height:1.1}
   .cat .t{font-weight:600}
   .cat .v{font-size:14px;color:var(--mut)}
-  .cat .go{margin-top:auto;padding-top:10px;font-size:14.5px;font-weight:600;color:var(--navy)}
+  .cat .go{margin-top:auto;padding-top:10px;font-size:14.5px;font-weight:600;color:var(--navyT)}
 
   /* fotos */
   .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -123,12 +125,12 @@
   .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
   /* oferta */
-  .offer{background:var(--navy);color:#fff}
+  .offer{background:var(--navy);color:var(--on)}
   .offer .wrap{display:flex;align-items:center;gap:28px;padding-top:44px;padding-bottom:44px;flex-wrap:wrap}
   .offer .tx{flex:1;min-width:260px}
   .offer h3{font-size:24px;line-height:1.25;margin:0 0 6px}
   .offer p{margin:0;opacity:.85}
-  .offer .btn.out{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+  .offer .btn.out{border-color:currentColor;color:inherit;background:transparent}
 
   footer{padding:28px 0 36px;color:var(--mut);font-size:13.5px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -137,10 +139,10 @@
   [data-f]:empty::before{content:attr(data-ph);color:#a5abb5}
   .ed [data-f]{outline:1.5px dashed transparent;outline-offset:3px;border-radius:3px;cursor:text;transition:outline-color .15s}
   .ed [data-f]:hover{outline-color:#b7bdc8}
-  .ed [data-f]:focus{outline:2px solid var(--navy);outline-offset:3px}
-  .offer [data-f]:empty::before{color:rgba(255,255,255,.6)}
-  .ed .offer [data-f]:hover{outline-color:rgba(255,255,255,.55)}
-  .ed .offer [data-f]:focus{outline-color:#fff}
+  .ed [data-f]:focus{outline:2px solid var(--navyT);outline-offset:3px}
+  .offer [data-f]:empty::before{color:inherit;opacity:.6}
+  .ed .offer [data-f]:hover{outline-color:currentColor}
+  .ed .offer [data-f]:focus{outline-color:currentColor}
   .slot{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;border:1.5px dashed #b7bdc8;border-radius:inherit;color:#7d848f;font-size:14px;background:var(--soft);cursor:pointer;padding:10px}
   .slot b{font-weight:600;color:var(--ink2)}
   .logo .slot{font-size:10px;line-height:1.15;padding:2px}
@@ -203,6 +205,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   }
   const catsVisibles = () => ED() ? CATS : CATS.filter(c => !A.cats || A.cats.includes(c.id));
   const nombre = () => A.nombre || (ED() ? '' : 'Academia');
+  const iniciales = () => { const w = nombre().split(/\s+/).filter(x => x.length > 2 && /^[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(x)); return (w.length ? w.slice(0, 2).map(x => x[0]) : [nombre()[0] || 'A']).join('').toUpperCase(); };
 
   /* ---------- piezas ---------- */
   const T = (f, tag, ph, cls) => '<' + tag + (cls ? ' class="' + cls + '"' : '') + ' data-f="' + f + '" data-ph="' + esc(ph) + '"' + (ED() ? ' contenteditable="plaintext-only" spellcheck="false"' : '') + '>' + esc(A[f]) + '</' + tag + '>';
@@ -216,14 +219,14 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     let h = '';
     // cabecera
     h += '<header><div class="wrap">';
-    h += '<div class="logo" data-act="logo">' + (A.logo ? '<img src="' + A.logo + '" alt="">' : (ed ? slot('Logo') : '')) + '</div>';
+    h += '<div class="logo" data-act="logo">' + (A.logo ? '<img src="' + A.logo + '" alt="">' : (ed ? slot('Logo') : '<span class="ini">' + esc(iniciales()) + '</span>')) + '</div>';
     h += '<div class="brand">' + T('nombre', 'span', 'Nombre de la academia', 'n') + (show('lema') ? T('lema', 'span', 'Frase corta (opcional)', 'l') : '') + '</div>';
     h += '<div class="sp"></div>';
     if (A.telefono && !ed) h += '<a class="tel" href="' + telHref() + '">' + esc(A.telefono) + '</a>';
     h += '<a class="btn pri" data-wa href="' + (wa || '#') + '" target="_blank" rel="noopener"' + (wa || ed ? '' : ' hidden') + '>Escríbenos</a>';
     h += '</div></header>';
     // portada
-    h += '<section class="hero"><div class="wrap"><div>';
+    h += '<section class="hero' + (f0 || ed ? '' : ' solo') + '"><div class="wrap"><div>';
     h += '<h1>Practica el examen de reglas de tránsito</h1>';
     h += '<p>Preguntas oficiales del balotario del MTC para sacar tu brevete. Marca tu respuesta y, si fallas, te mostramos la correcta al instante.</p>';
     h += '<div class="acts"><a class="btn pri" href="#categorias">Empezar a practicar</a><a class="btn out" data-wa href="' + (wa || '#') + '" target="_blank" rel="noopener"' + (wa || ed ? '' : ' hidden') + '>Escríbenos por WhatsApp</a></div>';
@@ -278,8 +281,8 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
 
   /* ---------- edición ---------- */
   const CAMPOS = ['nombre', 'lema', 'logo', 'fotos', 'direccion', 'horario', 'telefono', 'whatsapp', 'mapa', 'mapaEmbed', 'promoTitulo', 'promoTexto', 'cats'];
-  const estado = () => { const o = {}; CAMPOS.forEach(k => o[k] = A[k]); return o; };
-  const avisar = () => { if (ED() && window.parent !== window) window.parent.postMessage({type: 'vitrina-edit', state: estado()}, '*'); };
+  // solo se envían los campos que cambiaron: así una vista no pisa lo que se escribió en la otra
+  const avisar = keys => { if (!ED() || window.parent === window) return; const o = {}; (keys || CAMPOS).forEach(k => o[k] = A[k]); window.parent.postMessage({type: 'vitrina-edit', state: o}, '*'); };
   let mapTimer = null;
   function derivados() {
     const wa = waHref();
@@ -292,7 +295,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     const el = e.target.closest('[data-f]'); if (!el) return;
     const f = el.dataset.f; A[f] = el.textContent.replace(/\s+/g, ' ').trim();
     document.querySelectorAll('[data-f="' + f + '"]').forEach(o => { if (o !== el) o.textContent = A[f]; });
-    derivados(); avisar();
+    derivados(); avisar([f]);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-f]')) { e.preventDefault(); e.target.blur(); } });
   document.addEventListener('paste', e => {
@@ -314,7 +317,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     leer(f, d.tipo === 'logo' ? 512 : 1400, d.tipo === 'logo', url => {
       if (d.tipo === 'logo') { A.logo = url; if (window.parent !== window) window.parent.postMessage({type: 'vitrina-logo', logo: url}, '*'); }
       else { const k = Math.min(d.k, A.fotos.length); A.fotos = A.fotos.slice(); A.fotos[k] = url; }
-      render(); avisar();
+      render(); avisar(d.tipo === 'logo' ? ['logo'] : ['fotos']);
     });
   });
   document.addEventListener('click', e => {
@@ -325,13 +328,13 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     if (cb) {
       const all = CATS.map(c => c.id), cur = A.cats ? A.cats.slice() : all.slice();
       A.cats = cb.checked ? all.filter(id => cur.includes(id) || id === cb.dataset.cat) : cur.filter(id => id !== cb.dataset.cat);
-      cb.closest('.cat').classList.toggle('off', !cb.checked); avisar(); return;
+      cb.closest('.cat').classList.toggle('off', !cb.checked); avisar(['cats']); return;
     }
     if (!b || e.target.closest('[data-f]')) return;
     const act = b.dataset.act;
     if (act === 'del') {
       e.stopPropagation();
-      const k = +b.dataset.k; A.fotos = A.fotos.filter((_, i) => i !== k); render(); avisar(); return;
+      const k = +b.dataset.k; A.fotos = A.fotos.filter((_, i) => i !== k); render(); avisar(['fotos']); return;
     }
     if (act === 'logo') {
       destino = {tipo: 'logo'}; $('file').click(); return;
@@ -344,7 +347,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
       A.mapaEmbed = src ? src[1] : (/google\.[^\/]+\/maps\/embed/.test(t) ? t : '');
       A.mapa = src ? (A.mapa || '') : (/^https?:\/\//.test(t) && !A.mapaEmbed ? t : (t ? A.mapa : ''));
       if (!t) { A.mapa = ''; A.mapaEmbed = ''; }
-      render(); avisar();
+      render(); avisar(['mapa', 'mapaEmbed']);
     }
   });
   window.addEventListener('message', e => {
@@ -368,7 +371,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
 <style>
   :root{
     --bg:#eef1f6; --card:#ffffff; --ink:#111a2e; --ink2:#3d4760; --mut:#7a8399; --line:#e3e7ef;
-    --navy:#0f1d3d; --navy2:#1b2d5a; --acc:#f2b705; --acc2:#fff6d6;
+    --navy:#0f1d3d; --navy2:#1b2d5a; --on:#fff; --navyT:#0f1d3d; --acc:#f2b705; --acc2:#fff6d6;
     --ok:#15935a; --okbg:#e7f6ee; --bad:#d23f3f; --badbg:#fdeeee; --pend:#dde2ec;
     --r:16px; --sh:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
   }
@@ -378,16 +381,16 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   button{font:inherit;color:inherit}
 
   /* ---------- barra superior ---------- */
-  .nav{background:var(--navy);color:#fff}
+  .nav{background:var(--navy);color:var(--on)}
   .nav-in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
-  .logo{color:var(--navy);width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none;overflow:hidden}
+  .logo{color:var(--navyT);width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none;overflow:hidden}
   .logo img{width:100%;height:100%;object-fit:cover}
   .brand b{display:block;font-size:16px;letter-spacing:.01em}
-  .brand span{font-size:12.5px;color:#b8c2dc}
+  .brand span{font-size:12.5px;opacity:.75}
   .nav .sp{flex:1}
-  .back{font-size:13px;font-weight:600;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:8px;white-space:nowrap}
+  .back{font-size:13px;font-weight:600;color:inherit;opacity:.9;text-decoration:none;border:1px solid currentColor;padding:7px 12px;border-radius:8px;white-space:nowrap}
   @media (max-width:560px){.back span{display:none}}
-  .pill{font-size:12px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .pill{font-size:12px;font-weight:600;background:transparent;border:1px solid currentColor;opacity:.85;padding:6px 12px;border-radius:999px;white-space:nowrap}
 
   /* ---------- 3 columnas ---------- */
   .layout{max-width:1320px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:260px minmax(0,1fr) 260px;gap:28px;align-items:start}
@@ -425,7 +428,8 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   .acad-photo img{width:100%;height:100%;object-fit:cover}
   .acad-body{padding:18px 20px 20px}
   .acad-head{display:flex;gap:12px;align-items:center;margin:-46px 0 12px}
-  .acad-logo{width:64px;height:64px;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:var(--sh);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navy);overflow:hidden;flex:none}
+  .acad-head.flat{margin:0 0 12px}
+  .acad-logo{width:64px;height:64px;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:var(--sh);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--navyT);overflow:hidden;flex:none}
   .acad-logo img{width:100%;height:100%;object-fit:contain}
   .acad-name{font-weight:700;font-size:16px;line-height:1.25;margin:0 0 4px}
   .acad-tag{font-size:13px;color:var(--mut);margin:0 0 14px}
@@ -434,10 +438,10 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   .btn-full{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:11px 14px;border-radius:11px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:0}
   .btn-wa{background:#1fae5b;color:#fff}
   .btn-map{background:#f1f3f7;color:var(--ink)}
-  .promo{background:var(--navy);color:#fff;border:0}
-  .promo .eyebrow{color:#fff;opacity:.78}
+  .promo{background:var(--navy);color:var(--on);border:0}
+  .promo .eyebrow{color:inherit;opacity:.8}
   .promo h3{margin:0 0 8px;font-size:19px;line-height:1.3}
-  .promo p{margin:0;color:#c3cce3;font-size:13.5px}
+  .promo p{margin:0;opacity:.85;font-size:13.5px}
 
   /* ---------- inicio ---------- */
   .hero{padding:30px 30px 26px}
@@ -449,7 +453,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   .mode{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 16px;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:6px}
   .mode:hover:not(:disabled){border-color:var(--navy2);transform:translateY(-2px);box-shadow:var(--sh)}
   .mode:disabled{opacity:.5;cursor:default}
-  .mode .ic{color:var(--navy);width:38px;height:38px;border-radius:10px;background:var(--acc2);display:grid;place-items:center;margin-bottom:6px}
+  .mode .ic{color:var(--navyT);width:38px;height:38px;border-radius:10px;background:var(--acc2);display:grid;place-items:center;margin-bottom:6px}
   .mode b{font-size:15.5px}
   .mode span{font-size:13px;color:var(--mut)}
 
@@ -486,7 +490,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   .fb p{margin:2px 0 0;font-size:14.5px;color:var(--ink)}
   .qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
   .hint{font-size:12.5px;color:var(--mut)}
-  .btn{background:var(--navy);color:#fff;border:0;border-radius:11px;padding:12px 22px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .btn{background:var(--navy);color:var(--on);border:0;border-radius:11px;padding:12px 22px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
   .btn:disabled{opacity:.35;cursor:default}
   .btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
   .link{background:none;border:0;padding:0;color:var(--mut);font-size:13px;cursor:pointer;text-decoration:underline}
@@ -610,7 +614,7 @@ const ACADEMIA = null;
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const Q = DATA.q;
 const L = 'abcd';
-const KEY = 'balotario_A-I';
+const KEY = 'balotario_A-I' + (ACADEMIA && ACADEMIA.nombre ? '_' + ACADEMIA.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-') : '');
 const CAT_SHORT = 'A-I';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -662,8 +666,8 @@ function tipsCard() {
 function academyCard(a) {
   const initials = a.nombre.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   return '<div class="card">' +
-    '<div class="acad-photo">' + (a.foto ? '<img src="' + esc(a.foto) + '" alt="' + esc(a.nombre) + '">' : 'Foto de la academia') + '</div>' +
-    '<div class="acad-body"><div class="acad-head"><div class="acad-logo">' + (a.logo ? '<img src="' + esc(a.logo) + '" alt="Logo">' : initials) + '</div></div>' +
+    (a.foto ? '<div class="acad-photo"><img src="' + esc(a.foto) + '" alt="' + esc(a.nombre) + '"></div>' : '') +
+    '<div class="acad-body"><div class="acad-head' + (a.foto ? '' : ' flat') + '"><div class="acad-logo">' + (a.logo ? '<img src="' + esc(a.logo) + '" alt="Logo">' : initials) + '</div></div>' +
     '<p class="acad-name">' + esc(a.nombre) + '</p><p class="acad-tag">' + esc(a.lema || '') + '</p>' +
     (a.direccion ? '<div class="acad-row">' + ic.pin + '<span>' + esc(a.direccion) + '</span></div>' : '') +
     (a.horario ? '<div class="acad-row">' + ic.clock + '<span>' + esc(a.horario) + '</span></div>' : '') +
@@ -804,10 +808,11 @@ const EJEMPLO = {"nombre": "Academia de Manejo Ejemplo", "lema": "Clases teóric
   function rgb2hls([r, g, b]) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; if (mx === mn) return [0, l, 0]; const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); let h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h / 6, l, s]; }
   function hls2rgb([h, l, s]) { if (!s) return [l, l, l]; const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }; return [f(h + 1 / 3), f(h), f(h - 1 / 3)]; }
   function tema(hex) {
-    const base = hex2rgb(hex); let [h, l, s] = rgb2hls(base), prim = base;
-    while (cw(prim) < 5.5 && l > 0.05) { l -= 0.03; prim = hls2rgb([h, l, s]); }
-    const W = [1, 1, 1], acc = cw(base) < 3 ? base : mix(base, W, 0.55);
-    return ':root{--navy:' + rgb2hex(prim) + ';--navy2:' + rgb2hex(mix(prim, W, 0.18)) + ';--acc:' + rgb2hex(acc) + ';--acc2:' + rgb2hex(mix(base, W, 0.86)) + '}';
+    const base = hex2rgb(hex), W = [1, 1, 1], tinta = hex2rgb('#16191f');
+    const oscurecer = (c, meta) => { let [h, l, s] = rgb2hls(c); while (cw(c) < meta && l > 0.05) { l -= 0.02; c = hls2rgb([h, l, s]); } return c; };
+    let fondo, on, texto;
+    if (cw(base) >= 3) { fondo = oscurecer(base, 4.5); on = W; texto = fondo; } else { fondo = base; on = tinta; texto = oscurecer(base, 4.5); }
+    return ':root{--navy:' + rgb2hex(fondo) + ';--navy2:' + rgb2hex(mix(fondo, W, 0.18)) + ';--on:' + rgb2hex(on) + ';--navyT:' + rgb2hex(texto) + ';--acc:' + rgb2hex(mix(base, W, 0.55)) + ';--acc2:' + rgb2hex(mix(base, W, 0.86)) + '}';
   }
   function colorDelLogo(src, cb) {
     const im = new Image(); im.onload = () => {
