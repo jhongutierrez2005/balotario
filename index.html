@@ -155,6 +155,25 @@
   .cat.off{opacity:.45;border-style:dashed}
   .hint{font-size:13px;color:var(--mut);margin-top:10px}
 
+
+  /* perfil: logo sobre la foto y fila de accesos (WhatsApp, llamar, mapa, redes) */
+  .hero .ph{position:relative}
+  .badge{position:absolute;left:16px;bottom:16px;width:76px;height:76px;border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;place-items:center;overflow:hidden;padding:6px;z-index:2}
+  .badge img{max-width:100%;max-height:100%;object-fit:contain}
+  .badge .ini{width:100%;height:100%;border-radius:11px;display:grid;place-items:center;background:var(--navy);color:var(--on);font-weight:700;font-size:24px}
+  .who{display:none}
+  .links{display:flex;flex-wrap:wrap;gap:14px 10px;margin-top:26px}
+  .lk{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;text-align:center;font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .lk i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--acc2);color:var(--navyT);transition:transform .15s}
+  .lk:hover i{transform:translateY(-2px)}
+  .lk svg{width:22px;height:22px}
+  .lk.add i{background:transparent;border:1.5px dashed #b7bdc8;color:#9aa1ab}
+  .lk.add{color:#9aa1ab}
+  .redes{display:flex;gap:10px;flex-wrap:wrap}
+  .redes a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc2);color:var(--navyT)}
+  .redes svg{width:20px;height:20px}
+  .mbar{display:none}
+
   @media(max-width:820px){
     .wrap{padding:0 18px}
     header .wrap{height:auto;min-height:64px;padding-top:10px;padding-bottom:10px} header .tel{display:none} header .btn{padding:0 14px;height:40px;font-size:14px}
@@ -169,6 +188,25 @@
     .contact{grid-template-columns:1fr;gap:24px}
     .contact .acts .btn{flex:1}
     .offer .btn{width:100%}
+
+    .badge{width:68px;height:68px;bottom:12px;left:12px}
+    .hero .wrap > div:first-child{display:flex;flex-direction:column}
+    .who{display:block;order:1;margin:0 0 4px}
+    .links{order:2;margin:10px 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:12px 2px}
+    .hero h1{order:3} .hero .acts{order:4;margin-bottom:18px} .hero p{order:5;margin:0}
+    .hero .ph{aspect-ratio:16/10}
+    .hero .acts .btn.out[data-wa], header .btn[data-wa]{display:none}
+    .hero{padding:16px 0 36px} .hero .wrap{gap:16px}
+    .who .n{display:block;font-size:21px;font-weight:700;line-height:1.2}
+    .who .l{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+    .hero h1{font-size:25px} .hero p{font-size:15.5px}
+    .links{gap:12px 4px;justify-content:space-between}
+    .lk{width:auto;font-size:11.5px;line-height:1.25} .lk i{width:46px;height:46px}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+    .mbar a{flex:1;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:14px}
+    .mbar svg{width:18px;height:18px}
+    .mbar .w{background:#1f9d55;color:#fff} .mbar .c{background:var(--navy);color:var(--on)} .mbar .r{background:var(--soft);color:var(--ink)}
+    body.conbarra{padding-bottom:72px}
   }
 </style>
 <style id="theme">__THEME__</style>
@@ -207,6 +245,46 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   const nombre = () => A.nombre || (ED() ? '' : 'Academia');
   const iniciales = () => { const w = nombre().split(/\s+/).filter(x => x.length > 2 && /^[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(x)); return (w.length ? w.slice(0, 2).map(x => x[0]) : [nombre()[0] || 'A']).join('').toUpperCase(); };
 
+
+  /* ---------- íconos y redes ---------- */
+  const ICO = {
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.2z"/></svg>',
+    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21h3.2z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.1 1.6 3.5 3.6 3.8v3a7.4 7.4 0 0 1-3.6-1.1v6.1a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3h3z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>'
+  };
+  const REDES = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube']];
+  function redUrl(k) {
+    let v = String(A[k] || '').trim(); if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    if (/^(www\.|m\.)?(facebook|fb|instagram|tiktok|youtube)\.(com|me)\//i.test(v)) return 'https://' + v;
+    v = v.replace(/^@/, '').replace(/\s+/g, '');
+    return {facebook: 'https://www.facebook.com/', instagram: 'https://www.instagram.com/', tiktok: 'https://www.tiktok.com/@', youtube: 'https://www.youtube.com/@'}[k] + encodeURIComponent(v);
+  }
+  function accesos() {
+    const ed = ED(), wa = waHref(), tel = telHref(), ruta = rutaHref(); let h = '';
+    const lk = (href, ico, txt, extra) => '<a class="lk" href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + (extra || '') + '><i>' + ico + '</i>' + txt + '</a>';
+    if (wa) h += lk(wa, ICO.wa, 'WhatsApp', ' data-wa');
+    if (tel) h += lk(tel, ICO.tel, 'Llamar');
+    if (ruta) h += lk(ruta, ICO.pin, 'Cómo llegar', ' data-ruta');
+    REDES.forEach(([k, t]) => {
+      const u = redUrl(k);
+      if (u) h += ed ? '<span class="lk" data-act="red" data-k="' + k + '"><i>' + ICO[k] + '</i>' + t + '</span>' : lk(u, ICO[k], t);
+      else if (ed) h += '<span class="lk add" data-act="red" data-k="' + k + '"><i>' + ICO[k] + '</i>+ ' + t + '</span>';
+    });
+    return h ? '<div class="links">' + h + '</div>' : '';
+  }
+  function barraMovil() {
+    const wa = waHref(), tel = telHref(), ruta = rutaHref(); let h = '';
+    if (wa) h += '<a class="w" data-wa href="' + esc(wa) + '" target="_blank" rel="noopener">' + ICO.wa + 'WhatsApp</a>';
+    if (tel) h += '<a class="c" href="' + esc(tel) + '">' + ICO.tel + 'Llamar</a>';
+    if (ruta) h += '<a class="r" data-ruta href="' + esc(ruta) + '" target="_blank" rel="noopener">' + ICO.pin + 'Cómo llegar</a>';
+    return h;
+  }
+
   /* ---------- piezas ---------- */
   const T = (f, tag, ph, cls) => '<' + tag + (cls ? ' class="' + cls + '"' : '') + ' data-f="' + f + '" data-ph="' + esc(ph) + '"' + (ED() ? ' contenteditable="plaintext-only" spellcheck="false"' : '') + '>' + esc(A[f]) + '</' + tag + '>';
   const show = f => ED() || !!A[f];
@@ -227,11 +305,14 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     h += '</div></header>';
     // portada
     h += '<section class="hero' + (f0 || ed ? '' : ' solo') + '"><div class="wrap"><div>';
+    h += '<div class="who"><span class="n">' + esc(nombre() || 'Nombre de la academia') + '</span>' + (A.lema ? '<span class="l">' + esc(A.lema) + '</span>' : '') + '</div>';
     h += '<h1>Practica el examen de reglas de tránsito</h1>';
     h += '<p>Preguntas oficiales del balotario del MTC para sacar tu brevete. Marca tu respuesta y, si fallas, te mostramos la correcta al instante.</p>';
     h += '<div class="acts"><a class="btn pri" href="#categorias">Empezar a practicar</a><a class="btn out" data-wa href="' + (wa || '#') + '" target="_blank" rel="noopener"' + (wa || ed ? '' : ' hidden') + '>Escríbenos por WhatsApp</a></div>';
+    h += accesos();
     h += '</div>';
-    if (f0 || ed) h += '<div class="ph" data-act="foto" data-k="0">' + (f0 ? '<img src="' + f0 + '" alt="' + esc(nombre()) + '">' + tools(0, '<button type="button" data-act="foto" data-k="0">Cambiar</button>') : slot('Foto principal', 'Haz clic para subirla')) + '</div>';
+    const badge = '<div class="badge" data-act="logo">' + (A.logo ? '<img src="' + A.logo + '" alt="">' : (ed ? slot('Logo') : '<span class="ini">' + esc(iniciales()) + '</span>')) + '</div>';
+    if (f0 || ed) h += '<div class="ph" data-act="foto" data-k="0">' + (f0 ? '<img src="' + f0 + '" alt="' + esc(nombre()) + '">' + tools(0, '<button type="button" data-act="foto" data-k="0">Cambiar</button>') : slot('Foto principal', 'Haz clic para subirla')) + badge + '</div>';
     h += '</div></section>';
     // categorías
     h += '<section class="s" id="categorias"><div class="wrap"><h2>Elige tu categoría</h2><p class="sub">' + (ed ? 'Marca las categorías que enseñas.' : 'Cada una tiene su propio balotario oficial y un simulacro de 40 preguntas.') + '</p><div class="cats">';
@@ -256,6 +337,8 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     if (show('horario')) h += '<dt>Horario</dt><dd>' + T('horario', 'span', 'Ej.: lunes a sábado, 8:00 a 19:00') + '</dd>';
     if (show('telefono')) h += '<dt>Teléfono</dt><dd>' + (ed ? T('telefono', 'span', 'Uno o más números') : '<a href="' + telHref() + '">' + esc(A.telefono) + '</a>') + '</dd>';
     if (show('whatsapp')) h += '<dt>WhatsApp</dt><dd>' + (ed ? T('whatsapp', 'span', 'Número de WhatsApp') : '<a data-wa href="' + (wa || '#') + '" target="_blank" rel="noopener">' + esc(waTexto()) + '</a>') + '</dd>';
+    const redes = REDES.filter(([k]) => redUrl(k)).map(([k, t]) => '<a href="' + esc(redUrl(k)) + '" target="_blank" rel="noopener" title="' + t + '" aria-label="' + t + '">' + ICO[k] + '</a>').join('');
+    if (redes && !ed) h += '<dt>Redes</dt><dd><div class="redes">' + redes + '</div></dd>';
     h += '</dl><div class="acts">';
     h += '<a class="btn pri" data-ruta href="' + (rutaHref() || '#') + '" target="_blank" rel="noopener"' + (rutaHref() || ed ? '' : ' hidden') + '>Cómo llegar</a>';
     h += '<a class="btn wa" data-wa href="' + (wa || '#') + '" target="_blank" rel="noopener"' + (wa || ed ? '' : ' hidden') + '>WhatsApp</a>';
@@ -273,6 +356,9 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     }
     // pie
     h += '<footer><div class="wrap"><span>' + esc(nombre()) + (A.direccion ? ' · ' + esc(A.direccion) : '') + '</span><span>Preguntas del balotario oficial del MTC. Herramienta de estudio, no es un servicio del MTC.</span></div></footer>';
+    const mb = barraMovil();
+    if (mb) h += '<nav class="mbar">' + mb + '</nav>';
+    document.body.classList.toggle('conbarra', !!mb);
     $('app').innerHTML = h;
     document.title = 'Balotario MTC · ' + (A.nombre || 'Academia');
     let fav = document.querySelector('link[rel=icon]');
@@ -280,7 +366,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   }
 
   /* ---------- edición ---------- */
-  const CAMPOS = ['nombre', 'lema', 'logo', 'fotos', 'direccion', 'horario', 'telefono', 'whatsapp', 'mapa', 'mapaEmbed', 'promoTitulo', 'promoTexto', 'cats'];
+  const CAMPOS = ['nombre', 'lema', 'logo', 'fotos', 'direccion', 'horario', 'telefono', 'whatsapp', 'mapa', 'mapaEmbed', 'promoTitulo', 'promoTexto', 'cats', 'facebook', 'instagram', 'tiktok', 'youtube'];
   // solo se envían los campos que cambiaron: así una vista no pisa lo que se escribió en la otra
   const avisar = keys => { if (!ED() || window.parent === window) return; const o = {}; (keys || CAMPOS).forEach(k => o[k] = A[k]); window.parent.postMessage({type: 'vitrina-edit', state: o}, '*'); };
   let mapTimer = null;
@@ -338,6 +424,12 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     }
     if (act === 'logo') {
       destino = {tipo: 'logo'}; $('file').click(); return;
+    }
+    if (act === 'red') {
+      const k = b.dataset.k, t = (REDES.find(r => r[0] === k) || [k, k])[1];
+      const v = prompt('Pega el enlace de ' + t + ' o escribe el usuario (por ejemplo @tuacademia). Déjalo vacío para quitarlo.', A[k] || '');
+      if (v === null) return;
+      A[k] = v.trim(); render(); avisar([k]); return;
     }
     if (act === 'foto') { destino = {tipo: 'foto', k: +b.dataset.k}; $('file').click(); return; }
     if (act === 'mapa') {
@@ -435,6 +527,9 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
   .acad-tag{font-size:13px;color:var(--mut);margin:0 0 14px}
   .acad-row{display:flex;gap:10px;font-size:13.5px;color:var(--ink2);padding:8px 0;border-top:1px solid var(--line)}
   .acad-row svg{flex:none;margin-top:2px}
+  .acad-redes{display:flex;gap:8px;padding:10px 0 2px;border-top:1px solid var(--line)}
+  .acad-redes a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acc2);color:var(--navyT)}
+  .acad-redes svg{width:18px;height:18px}
   .btn-full{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:11px 14px;border-radius:11px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:0}
   .btn-wa{background:#1fae5b;color:#fff}
   .btn-map{background:#f1f3f7;color:var(--ink)}
@@ -523,6 +618,7 @@ const CATS = [{"id": "A-I", "corto": "A-I", "titulo": "Clase A · Categoría I",
     .layout{grid-template-columns:1fr;padding:16px 14px 40px;gap:16px}
     .rail{position:static}
     .rail.right{order:2}
+    .rail.left{display:flex;order:3}
     .modes{grid-template-columns:1fr}
     .qcard,.hero{padding:22px 18px}
     .hint{display:none}
@@ -663,6 +759,23 @@ function tipsCard() {
     '<li><span><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd></span><span>marcar</span></li>' +
     '<li><span><kbd>Enter</kbd></span><span>siguiente pregunta</span></li></ul></div>';
 }
+function redUrl(a, k) {
+  let v = String(a[k] || '').trim(); if (!v) return '';
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^(www\.|m\.)?(facebook|fb|instagram|tiktok|youtube)\.(com|me)\//i.test(v)) return 'https://' + v;
+  v = v.replace(/^@/, '').replace(/\s+/g, '');
+  return {facebook: 'https://www.facebook.com/', instagram: 'https://www.instagram.com/', tiktok: 'https://www.tiktok.com/@', youtube: 'https://www.youtube.com/@'}[k] + encodeURIComponent(v);
+}
+const RED_ICO = {
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21h3.2z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.1 1.6 3.5 3.6 3.8v3a7.4 7.4 0 0 1-3.6-1.1v6.1a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3h3z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>'
+};
+function redesHTML(a) {
+  const h = ['facebook', 'instagram', 'tiktok', 'youtube'].filter(k => redUrl(a, k)).map(k => '<a href="' + esc(redUrl(a, k)) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + RED_ICO[k] + '</a>').join('');
+  return h ? '<div class="acad-redes">' + h + '</div>' : '';
+}
 function academyCard(a) {
   const initials = a.nombre.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   return '<div class="card">' +
@@ -672,6 +785,7 @@ function academyCard(a) {
     (a.direccion ? '<div class="acad-row">' + ic.pin + '<span>' + esc(a.direccion) + '</span></div>' : '') +
     (a.horario ? '<div class="acad-row">' + ic.clock + '<span>' + esc(a.horario) + '</span></div>' : '') +
     (a.telefono ? '<div class="acad-row">' + ic.phone + '<span>' + esc(a.telefono) + '</span></div>' : '') +
+    redesHTML(a) +
     ((a.mapa || a.direccion) ? '<a class="btn-full btn-map" href="' + esc(a.mapa || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a.direccion))) + '" target="_blank" rel="noopener">' + ic.pin + 'Cómo llegar</a>' : '') +
     '</div></div>';
 }
@@ -796,7 +910,7 @@ const EJEMPLO = {"nombre": "Academia de Manejo Ejemplo", "lema": "Clases teóric
   const unesc = s => s.replace(/<\\\/script/g, '</script');
   const TPL_P = unesc($('tpl-portada').textContent), TPL_Q = unesc($('tpl-quiz').textContent);
   const PALETA = ['#0f1d3d', '#1e40af', '#0f766e', '#166534', '#b91c1c', '#c2410c', '#a16207', '#6d28d9', '#111827'];
-  const VACIO = () => ({nombre: '', lema: '', logo: '', fotos: [], direccion: '', horario: '', telefono: '', whatsapp: '', mapa: '', mapaEmbed: '', promoTitulo: '', promoTexto: '', cats: null, color: '#0f1d3d'});
+  const VACIO = () => ({nombre: '', lema: '', logo: '', fotos: [], direccion: '', horario: '', telefono: '', whatsapp: '', mapa: '', mapaEmbed: '', promoTitulo: '', promoTexto: '', cats: null, color: '#0f1d3d', facebook: '', instagram: '', tiktok: '', youtube: ''});
   let st = VACIO(), colorManual = false, vista = 'pagina';
 
   /* ---------- color: misma regla que el generador ---------- */
@@ -838,6 +952,7 @@ const EJEMPLO = {"nombre": "Academia de Manejo Ejemplo", "lema": "Clases teóric
   function quizHTML() {
     const a = {nombre: st.nombre || 'Nombre de la academia', lema: st.lema, logo: st.logo, foto: st.fotos[0] || '', fotos: [],
       direccion: st.direccion, horario: st.horario, telefono: st.telefono, whatsapp: st.whatsapp, mapa: st.mapa,
+      facebook: st.facebook, instagram: st.instagram, tiktok: st.tiktok, youtube: st.youtube,
       promoEtiqueta: 'Clases prácticas', promoTitulo: st.promoTitulo, promoTexto: st.promoTexto};
     return TPL_Q.replace('/*__VTHEME__*/', tema(st.color)).replace('const ACADEMIA = null;', 'const ACADEMIA = ' + js(a) + ';');
   }
@@ -893,7 +1008,8 @@ const EJEMPLO = {"nombre": "Academia de Manejo Ejemplo", "lema": "Clases teóric
     if (!cats.length) { alert('Marca al menos una categoría.'); return; }
     const ficha = {nombre: st.nombre.trim(), lema: st.lema, logo: st.logo, fotos: st.fotos, color: st.color, direccion: st.direccion,
       horario: st.horario, telefono: st.telefono, whatsapp: st.whatsapp, mapa: st.mapa, mapaEmbed: st.mapaEmbed, categorias: cats,
-      promoEtiqueta: '', promoTitulo: st.promoTitulo, promoTexto: st.promoTexto, mensajeWhatsapp: '', url_publica: ''};
+      promoEtiqueta: '', promoTitulo: st.promoTitulo, promoTexto: st.promoTexto, mensajeWhatsapp: '', url_publica: '',
+      facebook: st.facebook, instagram: st.instagram, tiktok: st.tiktok, youtube: st.youtube};
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(ficha, null, 2)], {type: 'application/json'}));
     a.download = 'academia.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
